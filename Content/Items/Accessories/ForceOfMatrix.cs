@@ -1,18 +1,20 @@
 ﻿using ClickerClass.DrawLayers;
 using ClickerClass.Projectiles;
 using FargoClickers.Content.Items.Accessories.Enchantments;
-using Fargowiltas.Items.Tiles;
+using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler;
+using Luminance.Common.Utilities;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.ModLoader;
+using Fargowiltas.Common.Systems.Collections;
 
 namespace FargoClickers.Content.Items.Accessories
 {
@@ -22,7 +24,8 @@ namespace FargoClickers.Content.Items.Accessories
         {
             return false;
         }*/
-        public static Asset<Texture2D> glowmask;
+        public override string Texture => this.GetPath();
+            public static Asset<Texture2D> glowmask;
         public static Texture2D forceTexture;
         public override List<AccessoryEffect> ActiveSkillTooltips => [AccessoryEffectLoader.GetEffect<MiceKeyEffect>()];
         public override void SetStaticDefaults()
@@ -47,6 +50,7 @@ namespace FargoClickers.Content.Items.Accessories
                     Color = (drawInfo) => new Color(Main.DiscoR, Main.DiscoG, Main.DiscoB, 50) * 0.7f
                 });
             }
+            FargoItemSets.DuplicatableItems[ModContent.ItemType<ForceOfMatrix>()] = DupeType.Dupable;
         }
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
